@@ -14,7 +14,7 @@ import { toast } from 'react-toastify';
 
 const Home = () => {
 
-  // ✅ Fixed typos in options
+
   const options = [
     { value: 'html-css', label: 'HTML + CSS' },
     { value: 'html-tailwind', label: 'HTML + Tailwind CSS' },
@@ -32,18 +32,18 @@ const Home = () => {
   const [isNewTabOpen, setIsNewTabOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
 
-  // ✅ Extract code safely
+
   function extractCode(response) {
     const match = response.match(/```(?:\w+)?\n?([\s\S]*?)```/);
     return match ? match[1].trim() : response.trim();
   }
 
-  // ⚠️ API Key (you said you want it inside the file)
+ 
   const ai = new GoogleGenAI({
     apiKey: "AIzaSyCQ1AQoMh0QqBm9ZtJVkPCkk3HERk3F8g4"
   });
 
-  // ✅ Generate code
+
   async function getResponse() {
     if (!prompt.trim()) return toast.error("Please describe your component first");
 
@@ -78,7 +78,7 @@ Requirements:
     }
   };
 
-  // ✅ Copy Code
+
   const copyCode = async () => {
     if (!code.trim()) return toast.error("No code to copy");
     try {
@@ -90,7 +90,7 @@ Requirements:
     }
   };
 
-  // ✅ Download Code
+
   const downnloadFile = () => {
     if (!code.trim()) return toast.error("No code to download");
 
@@ -109,9 +109,8 @@ Requirements:
     <>
       <Navbar />
 
-      {/* ✅ Better responsive layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 px-6 lg:px-16">
-        {/* Left Section */}
+    
         <div className="w-full py-6 rounded-xl bg-[#141319] mt-5 p-5">
           <h3 className='text-[25px] font-semibold sp-text'>AI Component Generator</h3>
           <p className='text-gray-400 mt-2 text-[16px]'>Describe your component and let AI code it for you.</p>
@@ -172,7 +171,6 @@ Requirements:
           </div>
         </div>
 
-        {/* Right Section */}
         <div className="relative mt-2 w-full h-[80vh] bg-[#141319] rounded-xl overflow-hidden">
           {
             !outputScreen ? (
@@ -232,7 +230,7 @@ Requirements:
         </div>
       </div>
 
-      {/* ✅ Fullscreen Preview Overlay */}
+    
       {isNewTabOpen && (
         <div className="absolute inset-0 bg-white w-screen h-screen overflow-auto">
           <div className="text-black w-full h-[60px] flex items-center justify-between px-5 bg-gray-100">
